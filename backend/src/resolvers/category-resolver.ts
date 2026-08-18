@@ -93,22 +93,25 @@ export class CategoryResolver {
       throw notFound("Categoria");
     }
 
-    if (input.title !== undefined && input.title.trim().length === 0) {
+    // Campos anuláveis no GraphQL podem chegar como null explícito:
+    // null em campo obrigatório é tratado como "não alterar";
+    // null em description limpa o valor.
+    if (input.title != null && input.title.trim().length === 0) {
       throw badRequest("Informe o título da categoria.");
     }
-    if (input.icon !== undefined && !isValidCategoryIcon(input.icon)) {
+    if (input.icon != null && !isValidCategoryIcon(input.icon)) {
       throw badRequest("Ícone inválido.");
     }
 
     const category = await ctx.prisma.category.update({
       where: { id },
       data: {
-        ...(input.title !== undefined && { title: input.title.trim() }),
+        ...(input.title != null && { title: input.title.trim() }),
         ...(input.description !== undefined && {
-          description: input.description.trim() || null,
+          description: input.description?.trim() || null,
         }),
-        ...(input.icon !== undefined && { icon: input.icon }),
-        ...(input.color !== undefined && { color: input.color }),
+        ...(input.icon != null && { icon: input.icon }),
+        ...(input.color != null && { color: input.color }),
       },
     });
     return category as unknown as Category;
@@ -134,13 +137,15 @@ export class CategoryResolver {
     return category as unknown as Category;
   }
 
+  @Authorized()
   @FieldResolver(() => Int)
   async transactionCount(
     @Root() category: Category,
     @Ctx() ctx: Context
   ): Promise<number> {
+    const userId = requireUserId(ctx);
     return ctx.prisma.transaction.count({
-      where: { categoryId: category.id },
+      where: { categoryId: category.id, userId },
     });
   }
 }

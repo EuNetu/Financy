@@ -15,12 +15,15 @@ export function signToken(userId: string): string {
 
 export function verifyToken(token: string): string | null {
   try {
-    const payload = jwt.verify(token, SECRET) as JwtPayload;
+    const payload = jwt.verify(token, SECRET, { algorithms: ["HS256"] }) as JwtPayload;
     return typeof payload.sub === "string" ? payload.sub : null;
   } catch {
     return null;
   }
 }
+
+// Usado no login quando o e-mail não existe, para igualar o tempo de resposta
+export const DUMMY_PASSWORD_HASH = bcrypt.hashSync("financy#dummy!password", 10);
 
 export function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, 10);

@@ -217,19 +217,25 @@ export function TransactionFormDialog({
             />
           </div>
 
-          <Select
-            label="Categoria"
-            placeholder="Selecione"
-            error={errors.categoryId?.message}
-            defaultValue={isEditing ? transaction.category.id : ""}
-            {...register("categoryId")}
-          >
-            {categoriesData?.categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.title}
-              </option>
-            ))}
-          </Select>
+          <Controller
+            control={control}
+            name="categoryId"
+            render={({ field }) => (
+              <Select
+                label="Categoria"
+                placeholder="Selecione"
+                error={errors.categoryId?.message}
+                value={field.value}
+                onChange={field.onChange}
+              >
+                {categoriesData?.categories.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.title}
+                  </option>
+                ))}
+              </Select>
+            )}
+          />
 
           <Button type="submit" disabled={loading} className="mt-1 w-full">
             {loading ? "Salvando..." : "Salvar"}

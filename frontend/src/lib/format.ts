@@ -38,10 +38,9 @@ export function isoToDateInput(iso: string): string {
   return iso.slice(0, 10);
 }
 
-/** "2026-08-18" (input date) -> ISO ancorado ao meio-dia local (evita voltar um dia no fuso) */
+/** "2026-08-18" (input date) -> ISO ancorado ao meio-dia UTC (round trip exato em qualquer fuso) */
 export function dateInputToISO(value: string): string {
-  const [year, month, day] = value.split("-").map(Number);
-  return new Date(year, month - 1, day, 12).toISOString();
+  return `${value}T12:00:00.000Z`;
 }
 
 /** Últimos 12 meses para o filtro de período: [{ label: "Agosto / 2026", month: 8, year: 2026 }] */

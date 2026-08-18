@@ -16,7 +16,19 @@ async function bootstrap(): Promise<void> {
     validate: false,
   });
 
-  const server = new ApolloServer<Context>({ schema });
+  const server = new ApolloServer<Context>({
+    schema,
+    formatError(formattedError) {
+      // Não vaza detalhes internos (Prisma, stack traces) para o cliente
+      if (formattedError.extensions?.code === "INTERNAL_SERVER_ERROR") {
+        return {
+          message: "Erro interno do servidor.",
+          extensions: { code: "INTERNAL_SERVER_ERROR" },
+        };
+      }
+      return formattedError;
+    },
+  });
   await server.start();
 
   const app = express();

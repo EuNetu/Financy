@@ -31,7 +31,7 @@ export function MoneyInput({ label, error, value, onChange }: MoneyInputProps) {
           placeholder="0,00"
           value={value == null ? "" : formatCentsPlain(value)}
           onChange={(event) => {
-            const digits = event.target.value.replace(/\D/g, "").slice(0, 13);
+            const digits = event.target.value.replace(/\D/g, "").slice(0, 9);
             onChange(digits ? Number(digits) : null);
           }}
           className={cn(

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useMutation, useQuery } from "@apollo/client/react";
 import { LoaderCircle, Plus, Search, SquarePen, Trash } from "lucide-react";
@@ -49,7 +49,14 @@ export function TransactionsPage() {
   const [dialog, setDialog] = useState<DialogState>({ kind: "closed" });
 
   const debouncedSearch = useDebounce(search);
-  const months = useMemo(lastTwelveMonths, []);
+  const months = useMemo(() => lastTwelveMonths(), []);
+
+  // A página só reseta quando o termo debounced muda (não a cada tecla)
+  const [prevSearch, setPrevSearch] = useState(debouncedSearch);
+  if (prevSearch !== debouncedSearch) {
+    setPrevSearch(debouncedSearch);
+    setPage(1);
+  }
 
   const [periodMonth, periodYear] = useMemo(() => {
     if (!period) return [null, null];
@@ -87,6 +94,14 @@ export function TransactionsPage() {
   });
 
   const result = (data ?? previousData)?.transactions;
+
+  // Ex.: excluir o último item da última página não pode deixar a tabela vazia
+  const currentTotalPages = data?.transactions.totalPages;
+  useEffect(() => {
+    if (currentTotalPages !== undefined && page > currentTotalPages) {
+      setPage(currentTotalPages);
+    }
+  }, [currentTotalPages, page]);
   const hasFilters =
     debouncedSearch.trim() !== "" || type !== "" || categoryId !== "" || period !== "";
 
@@ -114,7 +129,7 @@ export function TransactionsPage() {
           icon={Search}
           placeholder="Buscar por descrição"
           value={search}
-          onChange={(event) => updateFilter(() => setSearch(event.target.value))}
+          onChange={(event) => setSearch(event.target.value)}
         />
         <Select
           label="Tipo"

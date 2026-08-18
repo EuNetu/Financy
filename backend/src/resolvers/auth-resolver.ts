@@ -2,7 +2,12 @@ import { Arg, Ctx, Mutation, Resolver } from "type-graphql";
 import { Prisma } from "@prisma/client";
 import type { Context } from "../context";
 import { badRequest } from "../errors";
-import { comparePassword, hashPassword, signToken } from "../lib/auth";
+import {
+  comparePassword,
+  DUMMY_PASSWORD_HASH,
+  hashPassword,
+  signToken,
+} from "../lib/auth";
 import { AuthPayload } from "../models/payloads";
 import { LoginInput, RegisterInput } from "../inputs/auth-inputs";
 
@@ -57,7 +62,13 @@ export class AuthResolver {
     const email = input.email.trim().toLowerCase();
     const user = await ctx.prisma.user.findUnique({ where: { email } });
 
-    if (!user || !(await comparePassword(input.password, user.passwordHash))) {
+    // Compara sempre contra um hash (mesmo sem usuário) para igualar o tempo de resposta
+    const passwordMatches = await comparePassword(
+      input.password,
+      user?.passwordHash ?? DUMMY_PASSWORD_HASH
+    );
+
+    if (!user || !passwordMatches) {
       throw badRequest("E-mail ou senha inválidos.");
     }
 

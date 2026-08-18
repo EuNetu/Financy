@@ -50,11 +50,14 @@ export class TransactionResolver {
     if (perPage < 1 || perPage > 50) {
       throw badRequest("O tamanho da página deve estar entre 1 e 50.");
     }
-    if ((month !== undefined && month !== null) !== (year !== undefined && year !== null)) {
+    if ((month != null) !== (year != null)) {
       throw badRequest("Informe mês e ano juntos para filtrar por período.");
     }
-    if (month !== undefined && month !== null && (month < 1 || month > 12)) {
+    if (month != null && (month < 1 || month > 12)) {
       throw badRequest("O mês deve estar entre 1 e 12.");
+    }
+    if (year != null && (year < 1970 || year > 2100)) {
+      throw badRequest("O ano informado é inválido.");
     }
 
     const where: Prisma.TransactionWhereInput = { userId };
@@ -67,10 +70,11 @@ export class TransactionResolver {
     if (categoryId) {
       where.categoryId = categoryId;
     }
-    if (month && year) {
+    if (month != null && year != null) {
+      // Limites em UTC: os meses não mudam conforme o fuso do servidor
       where.date = {
-        gte: new Date(year, month - 1, 1),
-        lt: new Date(year, month, 1),
+        gte: new Date(Date.UTC(year, month - 1, 1)),
+        lt: new Date(Date.UTC(year, month, 1)),
       };
     }
 
@@ -158,31 +162,32 @@ export class TransactionResolver {
       throw notFound("Transação");
     }
 
-    if (input.description !== undefined && input.description.trim().length === 0) {
+    // Nenhuma coluna de transação é anulável: null explícito é tratado como "não alterar"
+    if (input.description != null && input.description.trim().length === 0) {
       throw badRequest("Informe a descrição da transação.");
     }
     if (
-      input.amountInCents !== undefined &&
+      input.amountInCents != null &&
       (!Number.isInteger(input.amountInCents) || input.amountInCents <= 0)
     ) {
       throw badRequest("O valor deve ser maior que zero.");
     }
-    if (input.categoryId !== undefined) {
+    if (input.categoryId != null) {
       await assertCategoryOwnership(ctx, input.categoryId, userId);
     }
 
     const transaction = await ctx.prisma.transaction.update({
       where: { id },
       data: {
-        ...(input.description !== undefined && {
+        ...(input.description != null && {
           description: input.description.trim(),
         }),
-        ...(input.date !== undefined && { date: input.date }),
-        ...(input.amountInCents !== undefined && {
+        ...(input.date != null && { date: input.date }),
+        ...(input.amountInCents != null && {
           amountInCents: input.amountInCents,
         }),
-        ...(input.type !== undefined && { type: input.type }),
-        ...(input.categoryId !== undefined && { categoryId: input.categoryId }),
+        ...(input.type != null && { type: input.type }),
+        ...(input.categoryId != null && { categoryId: input.categoryId }),
       },
       include: { category: true },
     });

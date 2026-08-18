@@ -13,8 +13,9 @@ export class DashboardResolver {
     const userId = requireUserId(ctx);
 
     const now = new Date();
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    const nextMonthStart = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    // Limites em UTC: consistentes com o filtro de período das transações
+    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+    const nextMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
 
     const [allTimeByType, monthByType, recentTransactions, categories, countByCategory, sumByCategory] =
       await Promise.all([
