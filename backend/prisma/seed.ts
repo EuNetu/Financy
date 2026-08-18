@@ -73,7 +73,8 @@ async function main(): Promise<void> {
   for (const item of transactions) {
     const date = new Date(year, month - item.monthOffset, item.day, 12);
     if (date > now) {
-      date.setFullYear(year, month - item.monthOffset - 1, item.day);
+      // Empurra datas futuras para 3 meses antes, sem colidir com os outros meses do seed
+      date.setFullYear(year, month - item.monthOffset - 3, item.day);
     }
     await prisma.transaction.create({
       data: {

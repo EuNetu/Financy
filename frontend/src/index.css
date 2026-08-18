@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand */
+  --color-brand-dark: #124b2b;
+  --color-brand-base: #1f6f43;
+
+  /* Grayscale (Style Guide do Figma) */
+  --color-gray-100: #f8f9fa;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #111827;
+
+  /* Feedback */
+  --color-danger: #ef4444;
+  --color-success: #19ad70;
+
+  /* Acentos */
+  --color-accent-blue-dark: #1d4ed8;
+  --color-accent-blue-base: #2563eb;
+  --color-accent-blue-light: #dbeafe;
+  --color-accent-purple-dark: #7e22ce;
+  --color-accent-purple-base: #9333ea;
+  --color-accent-purple-light: #f3e8ff;
+  --color-accent-pink-dark: #be185d;
+  --color-accent-pink-base: #db2777;
+  --color-accent-pink-light: #fce7f3;
+  --color-accent-red-dark: #b91c1c;
+  --color-accent-red-base: #dc2626;
+  --color-accent-red-light: #fee2e2;
+  --color-accent-orange-dark: #c2410c;
+  --color-accent-orange-base: #ea580c;
+  --color-accent-orange-light: #ffedd5;
+  --color-accent-yellow-dark: #a16207;
+  --color-accent-yellow-base: #ca8a04;
+  --color-accent-yellow-light: #f7f3ca;
+  --color-accent-green-dark: #15803d;
+  --color-accent-green-base: #16a34a;
+  --color-accent-green-light: #e0fae9;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-100 font-sans text-gray-800 antialiased;
+  }
+}
