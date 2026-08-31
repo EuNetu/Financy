@@ -72,13 +72,3 @@ npm start
 | `transactions(page, perPage, search, type, categoryId, month, year)` | Query | ✅ | Lista paginada com filtros |
 | `createTransaction` / `updateTransaction` / `deleteTransaction` | Mutation | ✅ | CRUD de transações |
 | `dashboard` | Query | ✅ | Agregados do dashboard |
-
-Envie o token no header: `Authorization: Bearer <token>`.
-
-## Decisões técnicas
-
-- **Valores em centavos** (`amountInCents: Int`) para evitar erros de ponto flutuante;
-- **Enums no GraphQL, strings no banco**: o SQLite não suporta enums nativos no Prisma, então `TransactionType` e `CategoryColor` são validados na camada GraphQL;
-- **Excluir uma categoria exclui as suas transações** (cascade) — o front-end avisa antes de confirmar;
-- Registros de outro usuário retornam `NOT_FOUND` (não vazam existência);
-- Erros padronizados com `extensions.code`: `UNAUTHENTICATED`, `NOT_FOUND` e `BAD_USER_INPUT`.
