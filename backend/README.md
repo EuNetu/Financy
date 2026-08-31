@@ -49,26 +49,3 @@ A API fica disponível em **http://localhost:4000/graphql** (o Apollo Sandbox ab
 npm run build
 npm start
 ```
-
-## Funcionalidades
-
-- Cadastro e login de usuários (JWT com validade de 7 dias)
-- Cada usuário enxerga e gerencia **apenas** as próprias transações e categorias
-- CRUD de transações com paginação (10 por página) e filtros por descrição, tipo, categoria e período (mês/ano)
-- CRUD de categorias com ícone (16 opções Lucide) e cor (7 opções)
-- Query `dashboard` com saldo total, receitas/despesas do mês, últimas 5 transações e resumo por categoria
-- Atualização do nome do perfil (`updateProfile`)
-
-## API GraphQL
-
-| Operação | Tipo | Auth | Descrição |
-| --- | --- | --- | --- |
-| `register(input)` | Mutation | — | Cria conta e retorna `{ token, user }` |
-| `login(input)` | Mutation | — | Autentica e retorna `{ token, user }` |
-| `me` | Query | ✅ | Usuário autenticado |
-| `updateProfile(input)` | Mutation | ✅ | Atualiza o nome |
-| `categories` | Query | ✅ | Lista categorias (com `transactionCount`) |
-| `createCategory` / `updateCategory` / `deleteCategory` | Mutation | ✅ | CRUD de categorias |
-| `transactions(page, perPage, search, type, categoryId, month, year)` | Query | ✅ | Lista paginada com filtros |
-| `createTransaction` / `updateTransaction` / `deleteTransaction` | Mutation | ✅ | CRUD de transações |
-| `dashboard` | Query | ✅ | Agregados do dashboard |
