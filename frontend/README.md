@@ -68,12 +68,3 @@ src/
 ├── pages/             # login, signup, dashboard, transactions, categories, profile
 └── routes/            # router + guards (rota raiz condicional, rotas protegidas)
 ```
-
-## Decisões técnicas
-
-- A rota `/` renderiza condicionalmente Login ou Dashboard, conforme exigido no desafio;
-- Token JWT no `localStorage`, injetado pelo `SetContextLink` do Apollo;
-- Valores monetários trafegam em **centavos** e são formatados com `Intl.NumberFormat` (pt-BR); a máscara do campo Valor é própria (sem lib);
-- Datas são formatadas por manipulação de string para evitar o clássico bug de fuso horário (UTC-3) do `new Date("yyyy-MM-dd")`;
-- Mutations usam `refetchQueries: "active"` — os agregados (dashboard, contadores) são recalculados no servidor;
-- Exclusões pedem confirmação em um dialog (a de categoria avisa que as transações vão junto).
