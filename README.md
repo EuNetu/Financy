@@ -1,6 +1,6 @@
 # 💰 Financy
 
-Aplicação FullStack de gerenciamento de finanças pessoais — gestão de transações e categorias por usuário.
+Aplicação FullStack de gerenciamento de finanças pessoais.
 
 Desafio da Pós-graduação FTR (Rocketseat).
 
@@ -10,14 +10,6 @@ Desafio da Pós-graduação FTR (Rocketseat).
 | --- | --- |
 | [`backend/`](./backend) | API GraphQL — TypeScript, Apollo Server, TypeGraphQL, Prisma e SQLite |
 | [`frontend/`](./frontend) | Aplicação React — Vite, TypeScript, Apollo Client e TailwindCSS |
-
-## Funcionalidades
-
-- Criação de conta e login (JWT)
-- Cada usuário vê e gerencia apenas as suas transações e categorias
-- CRUD completo de transações (criar, editar, deletar, listar com filtros e paginação)
-- CRUD completo de categorias (criar, editar, deletar, listar)
-- Dashboard com saldo total, receitas/despesas do mês, transações recentes e resumo por categoria
 
 ## Como executar
 
